@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSV重複チェック・整形（Excel対応）｜しごと計算ツール</title>
+<meta name="description" content="CSV/TSVを貼り付けるかファイルを選ぶだけで、重複している行を検出・削除。キー列の指定、全角半角・大文字小文字・空白のゆれの無視、前後空白の除去に対応。Excelで開けるCSVで保存できます。">
+<link rel="canonical" href="https://marcocuore10.github.io/shigoto-tools/csv-dedupe.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="しごと計算ツール">
+<meta property="og:title" content="CSV 重複チェック・整形ツール">
+<meta property="og:description" content="CSV/TSVを貼り付けるかファイルを選ぶだけで、重複している行を検出・削除。キー列の指定、全角半角・大文字小文字・空白のゆれの無視、前後空白の除去に対応。Excelで開けるCSVで保存できます。">
+<meta property="og:url" content="https://marcocuore10.github.io/shigoto-tools/csv-dedupe.html">
+<meta property="og:image" content="https://marcocuore10.github.io/shigoto-tools/assets/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b6bcb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%230b6bcb%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-size=%2218%22 text-anchor=%22middle%22 fill=%22white%22%3E%E8%A8%88%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<!-- AD_HEAD: AdSense 審査通過後、ここに広告コードを追加（privacy.html の広告セクションも有効化すること） -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CSV 重複チェック・整形ツール","url":"https://marcocuore10.github.io/shigoto-tools/csv-dedupe.html","description":"CSV/TSVを貼り付けるかファイルを選ぶだけで、重複している行を検出・削除。キー列の指定、全角半角・大文字小文字・空白のゆれの無視、前後空白の除去に対応。Excelで開けるCSVで保存できます。","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"publisher":{"@type":"Organization","name":"GAS自動化スタジオ"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"しごと計算ツール","item":"https://marcocuore10.github.io/shigoto-tools/"},{"@type":"ListItem","position":2,"name":"CSV 重複チェック・整形ツール","item":"https://marcocuore10.github.io/shigoto-tools/csv-dedupe.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Excelで文字化けしませんか？","acceptedAnswer":{"@type":"Answer","text":"保存するCSVはExcelで文字化けしないよう、UTF-8（BOM付き）で出力します。"}},{"@type":"Question","name":"Shift_JIS のCSVも読めますか？","acceptedAnswer":{"@type":"Answer","text":"はい。ファイル選択時に UTF-8 として読めない場合は自動で Shift_JIS として読み直します。"}},{"@type":"Question","name":"重複したときはどの行が残りますか？","acceptedAnswer":{"@type":"Answer","text":"上から見て最初に出てきた行を残し、2回目以降を重複として扱います。"}},{"@type":"Question","name":"「全角・半角の違いを無視」とは？","acceptedAnswer":{"@type":"Answer","text":"Unicode正規化（NFKC）により「ＡＢＣ」と「ABC」、「ｶﾅ」と「カナ」などを同じ文字として比較します。保存されるデータ自体は元のままです（整形のみ保存を除く）。"}},{"@type":"Question","name":"大きなファイルでも使えますか？","acceptedAnswer":{"@type":"Answer","text":"数万行程度までは一般的なPC・スマホで動作します。データはブラウザのメモリ上で処理されるため、外部に送信されることはありません。"}}]}</script>
+</head>
+<body class="page-csv-dedupe">
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site-header"><div class="wrap"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true">計</span>しごと計算ツール</a><nav aria-label="サイト"><a href="./#tools">ツール一覧</a></nav></div></header>
+<main id="main"><div class="wrap">
+<ol class="breadcrumb" aria-label="パンくずリスト"><li><a href="./">トップ</a></li><li aria-current="page">CSV 重複チェック・整形ツール</li></ol>
+<h1>CSV 重複チェック・整形ツール</h1>
+<p class="lead">顧客リスト・メールリスト・商品マスタなどの重複を見つけます。ファイルはブラウザ内で読み込むだけで、アップロードはされません。</p>
+<p class="privacy-note">入力した内容はお使いのブラウザ内だけで計算・処理され、サーバーへ送信・保存されることはありません。</p>
+<div class="card">
+<label for="c-file">CSV / TSV ファイルを選ぶ <span class="hint">（UTF-8 / Shift_JIS）</span></label><input type="file" id="c-file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values">
+<label for="c-text" style="margin-top:12px">または貼り付け</label>
+<textarea id="c-text" wrap="off" spellcheck="false">名前,メール,電話
+山田 太郎,yamada@example.com,090-1111-2222
+佐藤 花子,sato@example.com,080-3333-4444
+山田　太郎 ,YAMADA@example.com,090-1111-2222
+鈴木 一郎,suzuki@example.com,070-5555-6666
+佐藤 花子,ｓａｔｏ@example.com,080-3333-4444</textarea>
+<label class="check"><input type="checkbox" id="c-header" checked>1行目は見出し行</label>
+<fieldset style="margin-top:8px"><legend>重複を判定する列 <span class="hint">（未選択なら全列）</span></legend><div id="c-cols" class="seg"></div></fieldset>
+<fieldset style="margin-top:8px"><legend>表記ゆれの扱い</legend>
+<label class="check"><input type="checkbox" id="c-trim" checked>前後の空白を無視</label>
+<label class="check"><input type="checkbox" id="c-nfkc" checked>全角・半角の違いを無視（英数字・カナ）</label>
+<label class="check"><input type="checkbox" id="c-case" checked>大文字・小文字の違いを無視</label>
+<label class="check"><input type="checkbox" id="c-space">途中の空白もすべて無視</label></fieldset>
+<div class="result" aria-live="polite"><div class="big" id="c-summary">-</div><p class="muted" id="c-sub"></p>
+<div class="actions"><button type="button" class="btn" id="c-dl-dedupe">重複を除いたCSVを保存</button><button type="button" class="btn secondary" id="c-dl-dups">重複行だけ保存</button><button type="button" class="btn secondary" id="c-dl-clean">整形のみ（空白除去・空行削除）で保存</button></div></div>
+</div>
+<h2>プレビュー <span class="hint">（オレンジの行が重複。先頭から最大300行表示）</span></h2>
+<div class="table-wrap"><table id="c-table"></table></div>
+<section class="howto"><h2>使い方</h2><ol><li>CSV/TSVファイルを選ぶか、テキストを貼り付けます（Excelからコピーした表はTSVとして貼り付けられます）。</li><li>重複を判定する列（例: メール）を選び、表記ゆれの扱いを設定します。</li><li>重複行がオレンジで表示されます。「重複を除いたCSVを保存」で、最初の1行だけを残したCSVを保存できます。</li></ol></section>
+<section class="faq"><h2>よくある質問</h2><details><summary>Excelで文字化けしませんか？</summary><div><p>保存するCSVはExcelで文字化けしないよう、UTF-8（BOM付き）で出力します。</p></div></details><details><summary>Shift_JIS のCSVも読めますか？</summary><div><p>はい。ファイル選択時に UTF-8 として読めない場合は自動で Shift_JIS として読み直します。</p></div></details><details><summary>重複したときはどの行が残りますか？</summary><div><p>上から見て最初に出てきた行を残し、2回目以降を重複として扱います。</p></div></details><details><summary>「全角・半角の違いを無視」とは？</summary><div><p>Unicode正規化（NFKC）により「ＡＢＣ」と「ABC」、「ｶﾅ」と「カナ」などを同じ文字として比較します。保存されるデータ自体は元のままです（整形のみ保存を除く）。</p></div></details><details><summary>大きなファイルでも使えますか？</summary><div><p>数万行程度までは一般的なPC・スマホで動作します。データはブラウザのメモリ上で処理されるため、外部に送信されることはありません。</p></div></details></section>
+<section class="related"><h2>ほかのツール</h2><ul><li><a href="invoice.html">請求書作成ツール（インボイス対応・PDF保存）</a></li><li><a href="tax.html">消費税計算（税込⇔税抜・10%/8%）</a></li><li><a href="withholding.html">源泉徴収税額の計算（報酬・料金 10.21%/20.42%）</a></li><li><a href="business-days.html">営業日・納期計算（土日祝・年末年始を除外）</a></li><li><a href="freelance-net.html">フリーランス手取り計算（ココナラ・ランサーズ等の手数料）</a></li><li><a href="wareki.html">和暦・西暦変換（令和・平成・昭和・大正・明治）</a></li></ul></section>
+<p class="muted" style="font-size:.82rem">最終更新: 2026-12-25</p>
+<!-- AD_SLOT_BOTTOM -->
+</div></main>
+<footer class="site-footer"><div class="wrap"><a class="promo" href="https://coconala.com/services/4604967" rel="noopener" target="_blank">スプレッドシートの作業、自動化しませんか → <strong>GAS自動化スタジオ（ココナラ）</strong></a><nav aria-label="フッター" style="margin-top:16px"><a href="./">トップ</a><a href="about.html">運営者情報・お問い合わせ</a><a href="privacy.html">プライバシーポリシー</a></nav><p class="mt0">計算結果は目安です。税務上の最終判断は税務署・税理士等にご確認ください。</p><p class="mt0">&copy; 2026 しごと計算ツール（運営: GAS自動化スタジオ）</p></div></footer>
+<script src="assets/ui/common.js"></script>
+<script src="assets/csv.js"></script>
+<script src="assets/ui/csv-dedupe.js"></script>
+</body>
+</html>

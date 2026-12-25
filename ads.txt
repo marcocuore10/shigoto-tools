@@ -1,0 +1,2 @@
+# ads.txt — AdSense 承認後に下の行のコメントを外し、pub-XXXXXXXXXXXXXXXX を自分のパブリッシャーIDに置き換える
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

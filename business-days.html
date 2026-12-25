@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>営業日計算・納期計算（土日祝除外）｜しごと計算ツール</title>
+<meta name="description" content="「〇営業日後は何日？」「この期間の営業日数は？」を計算。土日・日本の祝日（振替休日・国民の休日を含む2026〜2027年）・年末年始・独自の休業日を除外できます。">
+<link rel="canonical" href="https://marcocuore10.github.io/shigoto-tools/business-days.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="しごと計算ツール">
+<meta property="og:title" content="営業日・納期計算（土日祝・年末年始を除外）">
+<meta property="og:description" content="「〇営業日後は何日？」「この期間の営業日数は？」を計算。土日・日本の祝日（振替休日・国民の休日を含む2026〜2027年）・年末年始・独自の休業日を除外できます。">
+<meta property="og:url" content="https://marcocuore10.github.io/shigoto-tools/business-days.html">
+<meta property="og:image" content="https://marcocuore10.github.io/shigoto-tools/assets/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b6bcb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%230b6bcb%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-size=%2218%22 text-anchor=%22middle%22 fill=%22white%22%3E%E8%A8%88%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<!-- AD_HEAD: AdSense 審査通過後、ここに広告コードを追加（privacy.html の広告セクションも有効化すること） -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"営業日・納期計算（土日祝・年末年始を除外）","url":"https://marcocuore10.github.io/shigoto-tools/business-days.html","description":"「〇営業日後は何日？」「この期間の営業日数は？」を計算。土日・日本の祝日（振替休日・国民の休日を含む2026〜2027年）・年末年始・独自の休業日を除外できます。","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"publisher":{"@type":"Organization","name":"GAS自動化スタジオ"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"しごと計算ツール","item":"https://marcocuore10.github.io/shigoto-tools/"},{"@type":"ListItem","position":2,"name":"営業日・納期計算（土日祝・年末年始を除外）","item":"https://marcocuore10.github.io/shigoto-tools/business-days.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"「3営業日以内」は当日を含みますか？","acceptedAnswer":{"@type":"Answer","text":"一般的には当日を含めず、翌営業日を1日目として数えます。このツールも基準日は数えません。契約書や取引先の定義が異なる場合はそちらに従ってください。"}},{"@type":"Question","name":"振替休日や国民の休日にも対応していますか？","acceptedAnswer":{"@type":"Answer","text":"はい。祝日が日曜日の場合の振替休日（例: 2026年5月6日、2027年3月22日）と、祝日に挟まれた国民の休日（2026年9月22日）に対応しています。"}},{"@type":"Question","name":"2028年以降も計算できますか？","acceptedAnswer":{"@type":"Answer","text":"計算はできますが、春分・秋分の日は毎年2月の官報で正式に決まり、祝日法の改正の可能性もあるため、2028年以降は推定値として注意を表示します。"}},{"@type":"Question","name":"お盆休みや会社独自の休みを除外したい","acceptedAnswer":{"@type":"Answer","text":"「独自の休業日」に日付を1行に1つずつ入力してください（例: 2026-08-13）。"}},{"@type":"Question","name":"銀行の営業日と同じですか？","acceptedAnswer":{"@type":"Answer","text":"銀行の休業日は土日祝と12月31日〜1月3日です。銀行基準で計算したい場合は「年末年始」をオフにし、独自の休業日に 12/31・1/2・1/3 を入力してください（1/1は祝日として除外されます）。"}}]}</script>
+</head>
+<body class="page-business-days">
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site-header"><div class="wrap"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true">計</span>しごと計算ツール</a><nav aria-label="サイト"><a href="./#tools">ツール一覧</a></nav></div></header>
+<main id="main"><div class="wrap">
+<ol class="breadcrumb" aria-label="パンくずリスト"><li><a href="./">トップ</a></li><li aria-current="page">営業日・納期計算（土日祝・年末年始を除外）</li></ol>
+<h1>営業日・納期計算（土日祝・年末年始を除外）</h1>
+<p class="lead">納期・支払期限・発送日の計算に。祝日は2026年・2027年の内閣府公表の一覧と一致することを確認済みです。</p>
+<p class="privacy-note">入力した内容はお使いのブラウザ内だけで計算・処理され、サーバーへ送信・保存されることはありません。</p>
+<div class="card"><h2 class="mt0">休業日の設定</h2>
+<label class="check"><input type="checkbox" id="b-sat" checked>土曜日を休みにする</label>
+<label class="check"><input type="checkbox" id="b-sun" checked>日曜日を休みにする</label>
+<label class="check"><input type="checkbox" id="b-hol" checked>祝日（振替休日・国民の休日を含む）を休みにする</label>
+<label class="check"><input type="checkbox" id="b-ye">年末年始（12/29〜1/3）を休みにする</label>
+<label for="b-extra" style="margin-top:8px">独自の休業日 <span class="hint">（1行に1日 例: 2026-08-13）</span></label><textarea id="b-extra" style="min-height:70px" placeholder="2026-08-13&#10;2026-08-14"></textarea>
+</div>
+<div class="card"><h2 class="mt0">〇営業日後（前）の日付</h2><div class="grid grid-2">
+<div><label for="b-start">基準日</label><input type="date" id="b-start"></div>
+<div><label for="b-n">営業日数 <span class="hint">（マイナスで〇営業日前）</span></label><input type="number" id="b-n" value="5" step="1"></div>
+</div><p class="hint">基準日は数えません（翌営業日が「1営業日後」）。</p>
+<div class="result" aria-live="polite"><div class="muted" id="b-res-label">-</div><div class="big" id="b-res">-</div><p class="warn" id="b-warn"></p></div></div>
+<div class="card"><h2 class="mt0">期間内の営業日数</h2><div class="grid grid-2">
+<div><label for="b-from">開始日</label><input type="date" id="b-from"></div>
+<div><label for="b-to">終了日</label><input type="date" id="b-to"></div>
+</div><p class="hint">開始日・終了日の両方を含めて数えます。</p>
+<div class="result" aria-live="polite"><div class="big" id="b-count">-</div><p class="muted" id="b-count-sub"></p></div></div>
+<h2>祝日一覧</h2><div class="seg" role="group" aria-label="年の選択"><label><input type="radio" name="b-year" value="2026" checked>2026年</label><label><input type="radio" name="b-year" value="2027">2027年</label></div>
+<div class="table-wrap" style="margin-top:10px"><table><thead><tr><th>日付</th><th>曜日</th><th>祝日名</th></tr></thead><tbody id="b-hols"></tbody></table></div>
+<section class="howto"><h2>使い方</h2><ol><li>休業日の設定（土日・祝日・年末年始・独自の休業日）を選びます。</li><li>「〇営業日後」では基準日と日数を入れると、該当する日付と曜日が表示されます。</li><li>「期間内の営業日数」では開始日と終了日を入れると、両端を含めた営業日数が表示されます。</li></ol></section>
+<section class="faq"><h2>よくある質問</h2><details><summary>「3営業日以内」は当日を含みますか？</summary><div><p>一般的には当日を含めず、翌営業日を1日目として数えます。このツールも基準日は数えません。契約書や取引先の定義が異なる場合はそちらに従ってください。</p></div></details><details><summary>振替休日や国民の休日にも対応していますか？</summary><div><p>はい。祝日が日曜日の場合の振替休日（例: 2026年5月6日、2027年3月22日）と、祝日に挟まれた国民の休日（2026年9月22日）に対応しています。</p></div></details><details><summary>2028年以降も計算できますか？</summary><div><p>計算はできますが、春分・秋分の日は毎年2月の官報で正式に決まり、祝日法の改正の可能性もあるため、2028年以降は推定値として注意を表示します。</p></div></details><details><summary>お盆休みや会社独自の休みを除外したい</summary><div><p>「独自の休業日」に日付を1行に1つずつ入力してください（例: 2026-08-13）。</p></div></details><details><summary>銀行の営業日と同じですか？</summary><div><p>銀行の休業日は土日祝と12月31日〜1月3日です。銀行基準で計算したい場合は「年末年始」をオフにし、独自の休業日に 12/31・1/2・1/3 を入力してください（1/1は祝日として除外されます）。</p></div></details></section>
+<section class="related"><h2>ほかのツール</h2><ul><li><a href="invoice.html">請求書作成ツール（インボイス対応・PDF保存）</a></li><li><a href="tax.html">消費税計算（税込⇔税抜・10%/8%）</a></li><li><a href="withholding.html">源泉徴収税額の計算（報酬・料金 10.21%/20.42%）</a></li><li><a href="freelance-net.html">フリーランス手取り計算（ココナラ・ランサーズ等の手数料）</a></li><li><a href="csv-dedupe.html">CSV 重複チェック・整形ツール</a></li><li><a href="wareki.html">和暦・西暦変換（令和・平成・昭和・大正・明治）</a></li></ul></section>
+<p class="muted" style="font-size:.82rem">最終更新: 2026-12-25</p>
+<!-- AD_SLOT_BOTTOM -->
+</div></main>
+<footer class="site-footer"><div class="wrap"><a class="promo" href="https://coconala.com/services/4604967" rel="noopener" target="_blank">スプレッドシートの作業、自動化しませんか → <strong>GAS自動化スタジオ（ココナラ）</strong></a><nav aria-label="フッター" style="margin-top:16px"><a href="./">トップ</a><a href="about.html">運営者情報・お問い合わせ</a><a href="privacy.html">プライバシーポリシー</a></nav><p class="mt0">計算結果は目安です。税務上の最終判断は税務署・税理士等にご確認ください。</p><p class="mt0">&copy; 2026 しごと計算ツール（運営: GAS自動化スタジオ）</p></div></footer>
+<script src="assets/ui/common.js"></script>
+<script src="assets/holidays.js"></script>
+<script src="assets/ui/business-days.js"></script>
+</body>
+</html>

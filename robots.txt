@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://marcocuore10.github.io/shigoto-tools/sitemap.xml

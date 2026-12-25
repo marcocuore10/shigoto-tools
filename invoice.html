@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>請求書作成（無料・インボイス対応・PDF保存）｜しごと計算ツール</title>
+<meta name="description" content="無料・登録不要で請求書を作成してPDF保存。インボイス制度の登録番号、10%/8%の税率ごとの消費税、源泉徴収税額の自動計算に対応。入力内容は外部に送信されません。">
+<link rel="canonical" href="https://marcocuore10.github.io/shigoto-tools/invoice.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="しごと計算ツール">
+<meta property="og:title" content="請求書作成ツール（インボイス対応・PDF保存）">
+<meta property="og:description" content="無料・登録不要で請求書を作成してPDF保存。インボイス制度の登録番号、10%/8%の税率ごとの消費税、源泉徴収税額の自動計算に対応。入力内容は外部に送信されません。">
+<meta property="og:url" content="https://marcocuore10.github.io/shigoto-tools/invoice.html">
+<meta property="og:image" content="https://marcocuore10.github.io/shigoto-tools/assets/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b6bcb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%230b6bcb%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-size=%2218%22 text-anchor=%22middle%22 fill=%22white%22%3E%E8%A8%88%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<!-- AD_HEAD: AdSense 審査通過後、ここに広告コードを追加（privacy.html の広告セクションも有効化すること） -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"請求書作成ツール（インボイス対応・PDF保存）","url":"https://marcocuore10.github.io/shigoto-tools/invoice.html","description":"無料・登録不要で請求書を作成してPDF保存。インボイス制度の登録番号、10%/8%の税率ごとの消費税、源泉徴収税額の自動計算に対応。入力内容は外部に送信されません。","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"publisher":{"@type":"Organization","name":"GAS自動化スタジオ"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"しごと計算ツール","item":"https://marcocuore10.github.io/shigoto-tools/"},{"@type":"ListItem","position":2,"name":"請求書作成ツール（インボイス対応・PDF保存）","item":"https://marcocuore10.github.io/shigoto-tools/invoice.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"インボイス制度（適格請求書）の記載事項に対応していますか？","acceptedAnswer":{"@type":"Answer","text":"登録番号、取引年月日、取引内容（軽減税率対象品目は※印）、税率ごとに区分した合計額と適用税率、税率ごとの消費税額、宛先を出力します。消費税は国税庁のルールどおり「1枚の請求書につき税率ごとに1回」端数処理します。"}},{"@type":"Question","name":"消費税の端数は明細ごとに計算してはいけないのですか？","acceptedAnswer":{"@type":"Answer","text":"適格請求書では、明細ごとに端数処理して合計することは認められていません。税率ごとの合計額に対して1回だけ端数処理します（切り捨て・四捨五入・切り上げは事業者が選べます）。"}},{"@type":"Question","name":"源泉徴収税はどの金額にかかりますか？","acceptedAnswer":{"@type":"Answer","text":"請求書で報酬額と消費税額が明確に区分されている場合は、税抜の報酬額に対して計算できます（100万円以下は10.21%、超える部分は20.42%、1円未満切り捨て）。このツールも税抜合計に対して計算します。"}},{"@type":"Question","name":"登録番号がない（免税事業者）場合でも使えますか？","acceptedAnswer":{"@type":"Answer","text":"はい。登録番号を空欄にすると番号なしの通常の請求書として出力します。"}},{"@type":"Question","name":"作った請求書のデータはどこかに保存されますか？","acceptedAnswer":{"@type":"Answer","text":"外部のサーバーには一切送信されません。「この端末に保存」を押した場合のみ、お使いのブラウザ内（ローカルストレージ）に保存され、「保存データを消去」で削除できます。"}},{"@type":"Question","name":"印刷すると余計なボタンや広告も印刷されませんか？","acceptedAnswer":{"@type":"Answer","text":"印刷時は請求書部分だけが出力されるようにしています。用紙はA4縦を推奨します。"}}]}</script>
+</head>
+<body class="page-invoice">
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site-header"><div class="wrap"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true">計</span>しごと計算ツール</a><nav aria-label="サイト"><a href="./#tools">ツール一覧</a></nav></div></header>
+<main id="main"><div class="wrap">
+<ol class="breadcrumb" aria-label="パンくずリスト"><li><a href="./">トップ</a></li><li aria-current="page">請求書作成ツール（インボイス対応・PDF保存）</li></ol>
+<h1>請求書作成ツール（インボイス対応・PDF保存）</h1>
+<p class="lead">入力するとプレビューが自動で更新されます。「印刷 / PDF保存」から、プリンター選択で「PDFに保存」を選ぶとPDFになります。</p>
+<p class="privacy-note">入力した内容はお使いのブラウザ内だけで計算・処理され、サーバーへ送信・保存されることはありません。</p>
+<form id="inv-form" class="no-print" onsubmit="return false">
+<div class="card"><h2 class="mt0">発行者（あなた）</h2><div class="grid">
+<div><label for="f-issuer">氏名・屋号・住所・連絡先 <span class="hint">（改行できます）</span></label><textarea id="f-issuer" rows="4" style="min-height:96px;font-family:inherit">○○デザイン事務所　山田 花子
+〒000-0000 東京都○○区○○ 1-2-3
+info@example.com</textarea></div>
+<div><label for="f-reg">適格請求書発行事業者の登録番号 <span class="hint">（T＋13桁。未登録なら空欄）</span></label><input type="text" id="f-reg" inputmode="latin" autocomplete="off" placeholder="T1234567890123"><p id="reg-msg" class="error" aria-live="polite"></p></div>
+</div></div>
+<div class="card"><h2 class="mt0">宛先・請求情報</h2><div class="grid grid-2">
+<div><label for="f-to">宛先</label><input type="text" id="f-to" value="株式会社サンプル"></div>
+<div><label for="f-honor">敬称</label><select id="f-honor"><option>御中</option><option>様</option><option value="">なし</option></select></div>
+<div><label for="f-no">請求書番号</label><input type="text" id="f-no" value="0001"></div>
+<div><label for="f-date">請求日</label><input type="date" id="f-date"></div>
+<div><label for="f-period">取引年月日・期間 <span class="hint">（例: 2026年12月分）</span></label><input type="text" id="f-period"></div>
+<div><label for="f-due">お支払期限</label><input type="date" id="f-due"></div>
+<div style="grid-column:1/-1"><label for="f-subject">件名</label><input type="text" id="f-subject" value="業務委託料"></div>
+</div></div>
+<div class="card"><h2 class="mt0">明細</h2><div id="items" class="items"></div>
+<div class="actions"><button type="button" class="btn secondary small" id="add-item">＋ 明細を追加</button></div>
+<h3>計算設定</h3><div class="grid grid-2">
+<fieldset><legend>単価の入力方法</legend><div class="seg"><label><input type="radio" name="taxMode" value="exclusive" checked>税抜（外税）</label><label><input type="radio" name="taxMode" value="inclusive">税込（内税）</label></div></fieldset>
+<div><label for="f-round">消費税の端数処理 <span class="hint">（税率ごとに1回）</span></label><select id="f-round"><option value="floor">切り捨て（一般的）</option><option value="round">四捨五入</option><option value="ceil">切り上げ</option></select></div>
+</div>
+<label class="check"><input type="checkbox" id="f-wh">源泉徴収税を差し引く（個人への原稿料・デザイン料などの報酬）</label>
+</div>
+<div class="card"><h2 class="mt0">振込先・備考</h2><div class="grid grid-2">
+<div><label for="f-bank">お振込先</label><textarea id="f-bank" rows="3" style="min-height:80px;font-family:inherit">○○銀行 ○○支店 普通 1234567 ﾔﾏﾀﾞ ﾊﾅｺ</textarea></div>
+<div><label for="f-note">備考</label><textarea id="f-note" rows="3" style="min-height:80px;font-family:inherit">振込手数料はご負担をお願いいたします。</textarea></div>
+</div></div>
+<div class="actions"><button type="button" class="btn" id="print">印刷 / PDF保存</button>
+<button type="button" class="btn secondary" id="save">この端末に保存</button>
+<button type="button" class="btn danger" id="clear">保存データを消去</button></div>
+<p class="hint" id="save-msg" aria-live="polite">「この端末に保存」はブラウザのローカルストレージにだけ保存します（外部送信なし）。共用PCでは使わないでください。</p>
+</form>
+<h2>プレビュー</h2>
+<div id="sheet" class="invoice-sheet" aria-label="請求書プレビュー"></div>
+<section class="howto"><h2>使い方</h2><ol><li>発行者情報と、インボイス登録済みなら登録番号（T＋13桁）を入力します。</li><li>宛先・請求日・お支払期限・件名を入力します。</li><li>明細に品目・数量・単価・税率（10% / 8%軽減 / 対象外）を入力します。8%の品目には「※」が付きます。</li><li>個人として報酬を受け取る場合など、源泉徴収が必要なら「源泉徴収税を差し引く」にチェックします。</li><li>「印刷 / PDF保存」を押し、送信先で「PDFに保存」（iPhone/iPadは共有→「プリント」→ピンチアウトでPDF）を選びます。</li></ol></section>
+<section class="faq"><h2>よくある質問</h2><details><summary>インボイス制度（適格請求書）の記載事項に対応していますか？</summary><div><p>登録番号、取引年月日、取引内容（軽減税率対象品目は※印）、税率ごとに区分した合計額と適用税率、税率ごとの消費税額、宛先を出力します。消費税は国税庁のルールどおり「1枚の請求書につき税率ごとに1回」端数処理します。</p></div></details><details><summary>消費税の端数は明細ごとに計算してはいけないのですか？</summary><div><p>適格請求書では、明細ごとに端数処理して合計することは認められていません。税率ごとの合計額に対して1回だけ端数処理します（切り捨て・四捨五入・切り上げは事業者が選べます）。</p></div></details><details><summary>源泉徴収税はどの金額にかかりますか？</summary><div><p>請求書で報酬額と消費税額が明確に区分されている場合は、税抜の報酬額に対して計算できます（100万円以下は10.21%、超える部分は20.42%、1円未満切り捨て）。このツールも税抜合計に対して計算します。</p></div></details><details><summary>登録番号がない（免税事業者）場合でも使えますか？</summary><div><p>はい。登録番号を空欄にすると番号なしの通常の請求書として出力します。</p></div></details><details><summary>作った請求書のデータはどこかに保存されますか？</summary><div><p>外部のサーバーには一切送信されません。「この端末に保存」を押した場合のみ、お使いのブラウザ内（ローカルストレージ）に保存され、「保存データを消去」で削除できます。</p></div></details><details><summary>印刷すると余計なボタンや広告も印刷されませんか？</summary><div><p>印刷時は請求書部分だけが出力されるようにしています。用紙はA4縦を推奨します。</p></div></details></section>
+<section class="related"><h2>ほかのツール</h2><ul><li><a href="tax.html">消費税計算（税込⇔税抜・10%/8%）</a></li><li><a href="withholding.html">源泉徴収税額の計算（報酬・料金 10.21%/20.42%）</a></li><li><a href="business-days.html">営業日・納期計算（土日祝・年末年始を除外）</a></li><li><a href="freelance-net.html">フリーランス手取り計算（ココナラ・ランサーズ等の手数料）</a></li><li><a href="csv-dedupe.html">CSV 重複チェック・整形ツール</a></li><li><a href="wareki.html">和暦・西暦変換（令和・平成・昭和・大正・明治）</a></li></ul></section>
+<p class="muted" style="font-size:.82rem">最終更新: 2026-12-25</p>
+<!-- AD_SLOT_BOTTOM -->
+</div></main>
+<footer class="site-footer"><div class="wrap"><a class="promo" href="https://coconala.com/services/4604967" rel="noopener" target="_blank">スプレッドシートの作業、自動化しませんか → <strong>GAS自動化スタジオ（ココナラ）</strong></a><nav aria-label="フッター" style="margin-top:16px"><a href="./">トップ</a><a href="about.html">運営者情報・お問い合わせ</a><a href="privacy.html">プライバシーポリシー</a></nav><p class="mt0">計算結果は目安です。税務上の最終判断は税務署・税理士等にご確認ください。</p><p class="mt0">&copy; 2026 しごと計算ツール（運営: GAS自動化スタジオ）</p></div></footer>
+<script src="assets/ui/common.js"></script>
+<script src="assets/tax.js"></script>
+<script src="assets/ui/invoice.js"></script>
+</body>
+</html>
