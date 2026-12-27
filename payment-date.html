@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>支払日計算（月末締め翌月末払い・60日ルール確認）｜しごと計算ツール</title>
+<meta name="description" content="「月末締め翌月末払い」「20日締め翌月10日払い」などの支払日を無料で計算。銀行休業日の前倒し・後ろ倒しと、フリーランス法の受領日から60日（月単位の締切なら2か月）以内かを確認できます。">
+<link rel="canonical" href="https://marcocuore10.github.io/shigoto-tools/payment-date.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="しごと計算ツール">
+<meta property="og:title" content="締め日・支払日の計算（フリーランス法の60日ルール確認）">
+<meta property="og:description" content="「月末締め翌月末払い」「20日締め翌月10日払い」などの支払日を無料で計算。銀行休業日の前倒し・後ろ倒しと、フリーランス法の受領日から60日（月単位の締切なら2か月）以内かを確認できます。">
+<meta property="og:url" content="https://marcocuore10.github.io/shigoto-tools/payment-date.html">
+<meta property="og:image" content="https://marcocuore10.github.io/shigoto-tools/assets/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b6bcb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%230b6bcb%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-size=%2218%22 text-anchor=%22middle%22 fill=%22white%22%3E%E8%A8%88%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<!-- AD_HEAD: AdSense 審査通過後、ここに広告コードを追加（privacy.html の広告セクションも有効化すること） -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"締め日・支払日の計算（フリーランス法の60日ルール確認）","url":"https://marcocuore10.github.io/shigoto-tools/payment-date.html","description":"「月末締め翌月末払い」「20日締め翌月10日払い」などの支払日を無料で計算。銀行休業日の前倒し・後ろ倒しと、フリーランス法の受領日から60日（月単位の締切なら2か月）以内かを確認できます。","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"publisher":{"@type":"Organization","name":"GAS自動化スタジオ"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"しごと計算ツール","item":"https://marcocuore10.github.io/shigoto-tools/"},{"@type":"ListItem","position":2,"name":"締め日・支払日の計算（フリーランス法の60日ルール確認）","item":"https://marcocuore10.github.io/shigoto-tools/payment-date.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"フリーランス法の60日はどう数えますか？","acceptedAnswer":{"@type":"Answer","text":"公正取引委員会のQ&Aでは、給付を受領した日を算入して数えます。対象となる発注事業者は、受領日から60日以内のできる限り短い期間内に支払期日を定める必要があります。"}},{"@type":"Question","name":"月末締め翌月末払いは60日を超えることがありませんか？","acceptedAnswer":{"@type":"Answer","text":"31日の月があると61日目や62日目になることがありますが、公正取引委員会のQ&Aでは、月単位の締切制度の場合は「受領した日から2か月以内」として運用するため問題としないとされています。"}},{"@type":"Question","name":"再委託の場合も同じですか？","acceptedAnswer":{"@type":"Answer","text":"再委託であることなど必要な事項を明示した場合は、元委託の支払期日から30日以内という別のルールを使えます。このツールはその特例の判定には対応していません。"}},{"@type":"Question","name":"休業日の後ろ倒しは自由にできますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。支払期日の順延が認められるには、あらかじめ書面などで合意しておくといった条件があります。後ろ倒しにする場合は公正取引委員会の指針を確認してください。"}}]}</script>
+</head>
+<body class="page-payment-date">
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site-header"><div class="wrap"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true">計</span>しごと計算ツール</a><nav aria-label="サイト"><a href="./#tools">ツール一覧</a></nav></div></header>
+<main id="main"><div class="wrap">
+<ol class="breadcrumb" aria-label="パンくずリスト"><li><a href="./">トップ</a></li><li aria-current="page">締め日・支払日の計算（フリーランス法の60日ルール確認）</li></ol>
+<h1>締め日・支払日の計算（フリーランス法の60日ルール確認）</h1>
+<p class="lead">納品日（受領日）と支払条件を選ぶと、支払日と曜日、納品から何日目の支払いになるかが分かります。</p>
+<p class="privacy-note">入力した内容はお使いのブラウザ内だけで計算・処理され、サーバーへ送信・保存されることはありません。</p>
+<div class="card"><h2 class="mt0">支払条件</h2><div class="grid grid-2">
+<div><label for="p-received">納品日（受領日・役務の提供日）</label><input type="date" id="p-received"></div>
+<div><label for="p-close">締め日</label><select id="p-close"><option value="0">末日締め</option><option value="10">10日締め</option><option value="15">15日締め</option><option value="20">20日締め</option><option value="25">25日締め</option></select></div>
+<div><label for="p-months">支払月（締め日から見て）</label><select id="p-months"><option value="0">当月払い</option><option value="1" selected>翌月払い</option><option value="2">翌々月払い</option></select></div>
+<div><label for="p-pay">支払日</label><select id="p-pay"><option value="0">末日</option><option value="5">5日</option><option value="10">10日</option><option value="15">15日</option><option value="20">20日</option><option value="25">25日</option></select></div>
+<div><label for="p-adjust">支払日が銀行休業日の場合</label><select id="p-adjust"><option value="prev">前の営業日に前倒し</option><option value="next">次の営業日に後ろ倒し</option><option value="none">調整しない</option></select></div>
+</div>
+<div class="result" aria-live="polite"><div class="muted">支払日</div><div class="big" id="p-res">-</div><p class="muted" id="p-sub"></p><p id="p-judge"></p><p class="warn" id="p-warn"></p></div></div>
+<section class="howto"><h2>使い方</h2><ol><li>納品日（成果物を受け取った日、役務なら提供を受けた日）を入力します。</li><li>締め日・支払月・支払日を、契約や発注書の条件に合わせて選びます。</li><li>支払日が土日祝・年末年始（12/31〜1/3）に当たる場合の扱いを選びます。</li></ol></section>
+<p class="hint">この判定は目安です。法律の適用対象や例外は、<a href="https://www.jftc.go.jp/fllaw_limited.html" rel="noopener" target="_blank">公正取引委員会のフリーランス法ページ</a>で確認してください。</p>
+<section class="faq"><h2>よくある質問</h2><details><summary>フリーランス法の60日はどう数えますか？</summary><div><p>公正取引委員会のQ&Aでは、給付を受領した日を算入して数えます。対象となる発注事業者は、受領日から60日以内のできる限り短い期間内に支払期日を定める必要があります。</p></div></details><details><summary>月末締め翌月末払いは60日を超えることがありませんか？</summary><div><p>31日の月があると61日目や62日目になることがありますが、公正取引委員会のQ&Aでは、月単位の締切制度の場合は「受領した日から2か月以内」として運用するため問題としないとされています。</p></div></details><details><summary>再委託の場合も同じですか？</summary><div><p>再委託であることなど必要な事項を明示した場合は、元委託の支払期日から30日以内という別のルールを使えます。このツールはその特例の判定には対応していません。</p></div></details><details><summary>休業日の後ろ倒しは自由にできますか？</summary><div><p>いいえ。支払期日の順延が認められるには、あらかじめ書面などで合意しておくといった条件があります。後ろ倒しにする場合は公正取引委員会の指針を確認してください。</p></div></details></section>
+<section class="related"><h2>ほかのツール</h2><ul><li><a href="invoice.html">請求書作成ツール（インボイス対応・PDF保存）</a></li><li><a href="tax.html">消費税計算（税込⇔税抜・10%/8%）</a></li><li><a href="withholding.html">源泉徴収税額の計算（報酬・料金 10.21%/20.42%）</a></li><li><a href="business-days.html">営業日・納期計算（土日祝・年末年始を除外）</a></li><li><a href="freelance-net.html">フリーランス手取り計算（ココナラ・ランサーズ等の手数料）</a></li><li><a href="csv-dedupe.html">CSV 重複チェック・整形ツール</a></li><li><a href="wareki.html">和暦・西暦変換（令和・平成・昭和・大正・明治）</a></li></ul></section>
+<p class="muted" style="font-size:.82rem">最終更新: 2026-12-27</p>
+<!-- AD_SLOT_BOTTOM -->
+</div></main>
+<footer class="site-footer"><div class="wrap"><a class="promo" href="https://coconala.com/services/4604967" rel="noopener" target="_blank">スプレッドシートの作業、自動化しませんか → <strong>GAS自動化スタジオ（ココナラ）</strong></a><p class="mt0"><a href="https://gas-jidoka.booth.pm/" rel="noopener" target="_blank">スプレッドシート自動化テンプレート（有料・BOOTH）</a></p><nav aria-label="フッター" style="margin-top:16px"><a href="./">トップ</a><a href="about.html">運営者情報・お問い合わせ</a><a href="privacy.html">プライバシーポリシー</a></nav><p class="mt0">計算結果は目安です。税務上の最終判断は税務署・税理士等にご確認ください。</p><p class="mt0">&copy; 2026 しごと計算ツール（運営: GAS自動化スタジオ）</p></div></footer>
+<script src="assets/ui/common.js"></script>
+<script src="assets/holidays.js"></script>
+<script src="assets/payment.js"></script>
+<script src="assets/ui/payment-date.js"></script>
+</body>
+</html>
