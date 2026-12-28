@@ -46,7 +46,12 @@
       while (!H.isBusinessDay(date, bank)) date = H.addDays(date, step);
     }
     var limit = twoMonthLimit(received);
+    // 後ろ倒し（順延）の扱い。公取委「考え方」の金融機関休業日の項による
+    var delay = Math.max(0, Math.round((H.parse(date) - H.parse(nominal)) / 86400000));
+    var postpone = null;
+    if (delay > 0 && nominal <= limit) postpone = date <= limit ? 'agree' : delay <= 2 ? 'agreeShort' : 'ng';
     return {
+      delay: delay, postpone: postpone,
       closing: closing, nominal: nominal, date: date,
       days: Math.round((H.parse(date) - H.parse(received)) / 86400000) + 1,
       limit: limit, over: nominal > limit, shiftedOver: nominal <= limit && date > limit
