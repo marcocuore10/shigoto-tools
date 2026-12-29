@@ -139,10 +139,10 @@ tr.holiday td { color: var(--danger); }
 @media print {
   @page { size: A4; margin: 14mm; }
   body { background: #fff; }
-  body.page-invoice main .wrap > *:not(.invoice-sheet) { display: none !important; }
-  body.page-invoice main { padding: 0; }
-  body.page-invoice .wrap { max-width: none; padding: 0; }
-  body.page-invoice .invoice-sheet { border: 0; padding: 0; font-size: 12px; }
+  body:is(.page-invoice, .page-estimate) main .wrap > *:not(.invoice-sheet) { display: none !important; }
+  body:is(.page-invoice, .page-estimate) main { padding: 0; }
+  body:is(.page-invoice, .page-estimate) .wrap { max-width: none; padding: 0; }
+  body:is(.page-invoice, .page-estimate) .invoice-sheet { border: 0; padding: 0; font-size: 12px; }
   .site-header, .site-footer, .promo, .no-print { display: none !important; }
 }
 

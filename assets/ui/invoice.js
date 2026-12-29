@@ -2,7 +2,11 @@
 (function () {
   'use strict';
   var U = window.UI, T = window.WTax, $ = U.$, el = U.el;
-  var KEY = 'webtools.invoice.v1';
+  var Q = document.body.classList.contains('page-estimate'); // 見積書ページは同じ画面処理を使う
+  var W = Q
+    ? { doc: '見積書', msg: '下記のとおりお見積り申し上げます。', date: '見積日', no: '見積番号', period: '納期', due: '有効期限', total: 'お見積金額', net: '差引お支払金額', bank: 'お支払条件' }
+    : { doc: '請求書', msg: '下記のとおりご請求申し上げます。', date: '請求日', no: '請求書番号', period: '取引年月日', due: 'お支払期限', total: 'ご請求金額', net: '差引ご請求金額', bank: 'お振込先' };
+  var KEY = Q ? 'webtools.estimate.v1' : 'webtools.invoice.v1';
   var FIELDS = ['f-issuer', 'f-reg', 'f-to', 'f-honor', 'f-no', 'f-date', 'f-period', 'f-due', 'f-subject', 'f-round', 'f-bank', 'f-note'];
   var itemsBox = $('#items');
 
@@ -49,27 +53,27 @@
 
     var s = $('#sheet');
     s.textContent = '';
-    s.appendChild(el('h2', { class: 'inv-title', text: '請求書' }));
+    s.appendChild(el('h2', { class: 'inv-title', text: W.doc }));
     var head = el('div', { class: 'inv-head' });
     var left = el('div', null, [
       txt('div', 'inv-to', (v('f-to') || '　') + (v('f-honor') ? '　' + v('f-honor') : '')),
       txt('p', '', v('f-subject') ? '件名：' + v('f-subject') : ''),
-      txt('p', '', '下記のとおりご請求申し上げます。')
+      txt('p', '', W.msg)
     ]);
     var right = el('div', null, [
-      txt('div', 'inv-meta', '請求日：' + jpDate(v('f-date'))),
-      txt('div', 'inv-meta', '請求書番号：' + v('f-no')),
-      v('f-period') ? txt('div', 'inv-meta', '取引年月日：' + v('f-period')) : null,
+      txt('div', 'inv-meta', W.date + '：' + jpDate(v('f-date'))),
+      txt('div', 'inv-meta', W.no + '：' + v('f-no')),
+      v('f-period') ? txt('div', 'inv-meta', W.period + '：' + v('f-period')) : null,
       txt('div', 'inv-issuer', v('f-issuer')),
       regNorm ? txt('div', 'inv-meta', '登録番号：' + regNorm) : null
     ]);
     head.appendChild(left); head.appendChild(right); s.appendChild(head);
 
     s.appendChild(el('div', { class: 'inv-total' }, [
-      txt('span', '', r.withholding ? 'ご請求金額（源泉徴収税控除後）' : 'ご請求金額（税込）'),
+      txt('span', '', W.total + (r.withholding ? '（源泉徴収税控除後）' : '（税込）')),
       txt('span', 'amt', U.yen(r.due))
     ]));
-    if (v('f-due')) s.appendChild(txt('p', '', 'お支払期限：' + jpDate(v('f-due'))));
+    if (v('f-due')) s.appendChild(txt('p', '', W.due + '：' + jpDate(v('f-due'))));
 
     var tbl = el('table');
     tbl.innerHTML = '<thead><tr><th>品目</th><th class="num">数量</th><th class="num">単価</th><th class="num">金額' + (r.taxMode === 'inclusive' ? '（税込）' : '（税抜）') + '</th><th class="num">税率</th></tr></thead>';
@@ -101,10 +105,10 @@
     srow('合計（税込）', U.yen(r.inclusive));
     if (r.withholding) {
       srow('源泉徴収税額（' + U.yen(r.exclusive) + ' × ' + (r.exclusive > 1000000 ? '10.21%/20.42%' : '10.21%') + '）', '−' + U.yen(r.withholding));
-      srow('差引ご請求金額', U.yen(r.due));
+      srow(W.net, U.yen(r.due));
     }
     sum.appendChild(sb); s.appendChild(sum);
-    if (v('f-bank')) s.appendChild(el('div', { class: 'inv-note' }, [txt('strong', '', 'お振込先'), document.createElement('br'), document.createTextNode(v('f-bank'))]));
+    if (v('f-bank')) s.appendChild(el('div', { class: 'inv-note' }, [txt('strong', '', W.bank), document.createElement('br'), document.createTextNode(v('f-bank'))]));
     if (v('f-note')) s.appendChild(el('div', { class: 'inv-note' }, [txt('strong', '', '備考'), document.createElement('br'), document.createTextNode(v('f-note'))]));
   }
 
@@ -132,6 +136,11 @@
   var dt = new Date(); var eom = new Date(dt.getFullYear(), dt.getMonth() + 2, 0);
   $('#f-due').value = eom.getFullYear() + '-' + ('0' + (eom.getMonth() + 1)).slice(-2) + '-' + ('0' + eom.getDate()).slice(-2);
   $('#f-period').value = dt.getFullYear() + '年' + (dt.getMonth() + 1) + '月分';
+  if (Q) { // 有効期限は30日後
+    var limit = new Date(); limit.setDate(limit.getDate() + 30);
+    $('#f-due').value = limit.getFullYear() + '-' + ('0' + (limit.getMonth() + 1)).slice(-2) + '-' + ('0' + limit.getDate()).slice(-2);
+    $('#f-period').value = 'ご発注後2週間';
+  }
   if (!load()) {
     addItem({ name: 'Webサイト修正作業', qty: 1, unitPrice: 50000, rate: 10 });
     addItem({ name: '打ち合わせ用 茶菓子', qty: 2, unitPrice: 540, rate: 8 });
@@ -148,7 +157,7 @@
   $('#print').addEventListener('click', function () {
     var no = $('#f-no').value.replace(/[\\/:*?"<>|]/g, '');
     var old = document.title;
-    document.title = '請求書_' + no + '_' + ($('#f-to').value || '').replace(/[\\/:*?"<>|]/g, ''); // PDFの既定ファイル名になる
+    document.title = W.doc + '_' + no + '_' + ($('#f-to').value || '').replace(/[\\/:*?"<>|]/g, ''); // PDFの既定ファイル名になる
     window.print();
     setTimeout(function () { document.title = old; }, 500);
   });
