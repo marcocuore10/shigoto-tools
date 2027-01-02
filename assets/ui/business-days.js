@@ -44,7 +44,8 @@
   $('#b-from').value = today.slice(0, 8) + '01';
   var p = today.split('-').map(Number), eom = new Date(Date.UTC(p[0], p[1], 0));
   $('#b-to').value = H.format(eom.getTime());
-  if (p[0] === 2027) document.querySelector('input[name=b-year][value="2027"]').checked = true;
+  var yr = document.querySelector('input[name=b-year][value="' + p[0] + '"]');
+  if (yr) yr.checked = true;
   document.addEventListener('input', function (e) { if (e.target.name === 'b-year') hols(); else render(); });
   document.addEventListener('change', function (e) { if (e.target.name === 'b-year') hols(); else render(); });
   render(); hols();

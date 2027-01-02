@@ -36,6 +36,8 @@
     }
   }
   $('#k-date').value = U.today();
+  var now = U.today().split('-').map(Number), era = W.toWareki(now[0], now[1], now[2]);
+  $('#k-y').value = era.year; $('#k-m').value = now[1]; $('#k-d').value = now[2];
   $('#k-date').addEventListener('input', toW);
   ['#k-era', '#k-y', '#k-m', '#k-d'].forEach(function (s) { $(s).addEventListener('input', function () { $('#k-text').value = ''; toS(); }); });
   $('#k-text').addEventListener('input', fromText);
